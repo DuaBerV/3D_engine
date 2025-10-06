@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3127ebc7-6a19-4a3a-b928-08e28c336035" name="Changes" comment="Add textures">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/DemiViewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/DemiViewer.java" afterDir="false" />
-    </list>
+    <list default="true" id="3127ebc7-6a19-4a3a-b928-08e28c336035" name="Changes" comment="Final Version" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -78,11 +75,20 @@
       <option name="project" value="LOCAL" />
       <updated>1759732457847</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Final Version">
+      <option name="closed" value="true" />
+      <created>1759735762882</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1759735762882</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Add textures" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add textures" />
+    <MESSAGE value="Final Version" />
+    <option name="LAST_COMMIT_MESSAGE" value="Final Version" />
   </component>
 </project>
