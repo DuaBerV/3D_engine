@@ -26,11 +26,11 @@ public class DemiViewer {
         tris.add(new Triangle(new Vertex(100, 100, 100),
                               new Vertex(-100, -100, 100),
                               new Vertex(-100, 100, -100),
-                              Color.WHITE));
+                              Color.RED));
         tris.add(new Triangle(new Vertex(100, 100, 100),
                 new Vertex(-100, -100, 100),
                 new Vertex(100, -100, -100),
-                Color.RED));
+                Color.BLUE));
         tris.add(new Triangle(new Vertex(-100, 100, -100),
                 new Vertex(100, -100, -100),
                 new Vertex(100, 100, 100),
@@ -38,7 +38,7 @@ public class DemiViewer {
         tris.add(new Triangle(new Vertex(-100, 100, -100),
                 new Vertex(100, -100, -100),
                 new Vertex(-100, -100, 100),
-                Color.BLUE));
+                Color.YELLOW));
 
         //panel to display render result
 
@@ -105,21 +105,45 @@ public class DemiViewer {
                             double b3 =
                                     ((y - v2.y) * (v1.x - v2.x) + (v1.y - v2.y) * (v2.x - x)) / triangleArea;
 
+                            Vertex ab = new Vertex(v2.x - v1.x, v2.y - v1.y, v2.z - v1.z);
+                            Vertex ac = new Vertex(v3.x - v1.x, v3.y - v1.y, v3.z - v1.z);
+                            Vertex norm = new Vertex(
+                                    ab.y * ac.z - ab.z * ac.y,
+                                    ab.z * ac.x - ab.x * ac.z,
+                                    ab.x * ac.y - ab.y * ac.x
+                            );
+                            double normalLength =
+                                    Math.sqrt(norm.x * norm.x + norm.y * norm.y + norm.z * norm.z);
+                            norm.x /= normalLength;
+                            norm.y /= normalLength;
+                            norm.z /= normalLength;
+
+                            double angleCos = Math.abs(norm.z);
+
                             if (b1 >= 0 && b1 <= 1 && b2 >= 0 && b2 <= 1 && b3 >= 0 && b3 <= 1) {
                                 //img.setRGB(x, y, t.color.getRGB());
                                 double depth = b1 * v1.z + b2 * v2.z + b3 * v3.z;
                                 int zIndex = y * img.getWidth() + x;
                                 if (zBuffer[zIndex] < depth) {
-                                    img.setRGB(x, y, t.color.getRGB());
+                                    img.setRGB(x, y, getShade(t.color, angleCos).getRGB());
                                     zBuffer[zIndex] = depth;
                                 }
                             }
+
+
+
                         }
                     }
                 }
                 g2.drawImage(img,0,0,null);
 
 
+            }
+            public static Color getShade(Color color, double shade) {
+                int red = (int) (color.getRed() * shade);
+                int green = (int) (color.getGreen() * shade);
+                int blue = (int) (color.getBlue() * shade);
+                return new Color(red, green, blue);
             }
 
         };
